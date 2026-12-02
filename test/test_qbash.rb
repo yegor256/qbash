@@ -329,6 +329,36 @@ class TestQbash < Minitest::Test
     assert_includes(console.to_s, marker, 'Stderr was not printed to console')
   end
 
+  def test_block_mode_captures_stderr_to_logger
+    marker = "blockerr#{SecureRandom.hex(4)}"
+    buf = Loog::Buffer.new
+    pid = nil
+    qbash("echo #{marker} >&2", stderr: buf, accept: nil) do |i|
+      pid = i
+      sleep(0.1)
+    end
+    assert_includes(buf.to_s, "##{pid}: #{marker}", 'Stderr diagnostic was lost in block mode')
+  end
+
+  def test_block_does_not_deadlock_on_large_stderr
+    buf = Loog::Buffer.new
+    Dir.mktmpdir do |home|
+      ready = File.join(home, 'ready.txt')
+      qbash(
+        "head -c 1000000 /dev/zero >&2; touch #{Shellwords.escape(ready)}",
+        stderr: buf, accept: nil
+      ) do |_pid|
+        start = Time.now
+        loop do
+          break if File.exist?(ready)
+          raise(StandardError, 'Timeout: child blocked while writing stderr') if Time.now - start > 10
+          sleep(0.01)
+        end
+      end
+      assert_path_exists(ready)
+    end
+  end
+
   def test_runs_command_in_raw_mode
     marker = "raw-маркер-#{SecureRandom.hex(4)}"
     assert_includes(qbash("echo #{marker}", raw: true), marker, 'Command did not execute in raw mode')
