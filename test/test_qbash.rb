@@ -69,6 +69,14 @@ class TestQbash < Minitest::Test
     end
   end
 
+  def test_large_stdin_does_not_deadlock
+    big = 'x' * 1_000_000
+    assert_equal(
+      big.bytesize, Timeout.timeout(30) { qbash('cat', stdin: big) }.bytesize,
+      'Large stdin was not fully echoed back'
+    )
+  end
+
   def test_with_special_symbols
     assert_equal("'hi'\n", qbash("echo \"'hi'\""))
   end
