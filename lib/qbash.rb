@@ -181,6 +181,8 @@ module Kernel
       if block_given?
         watch = Thread.new { consume.call(sout, stdout, buf) }
         watch.abort_on_exception = true
+        errors = Thread.new { consume.call(serr, stderr, nil) }
+        errors.abort_on_exception = true
         begin
           yield(pid)
         ensure
@@ -188,6 +190,8 @@ module Kernel
           serr&.close
           watch.join(0.01)
           watch.kill if watch.alive?
+          errors.join(0.01)
+          errors.kill if errors.alive?
           attempt = 1
           since = Time.now
           loop do
