@@ -106,7 +106,7 @@ module Kernel
   # @param [Array] opts List of bash options, like "--login" and "--noprofile"
   # @param [Hash] env Hash of environment variables
   # @param [Loog|IO] stdout Logging facility with +.debug()+ method (or +$stdout+, or nil if should go to +/dev/null+)
-  # @param [Loog|IO] stderr Where to send stderr
+  # @param [Loog|IO|Symbol] stderr Where to send stderr (+:stdout+ merges it with +stdout+, +nil+ discards it)
   # @param [Array] accept List of accepted exit codes (accepts all if the list is +nil+)
   # @param [Boolean] both If set to TRUE, the function returns an array +(stdout, code)+
   # @param [Integer] level Logging level (use +Logger::DEBUG+, +Logger::INFO+, +Logger::WARN+, or +Logger::ERROR+)
@@ -115,11 +115,11 @@ module Kernel
   # @return [String] Everything that was printed to the +stdout+ by the command
   def qbash(
     *cmd, opts: [], stdin: '', env: {},
-    stdout: Loog::NULL, stderr: nil,
+    stdout: Loog::NULL, stderr: :stdout,
     accept: [0], both: false,
     level: Logger::DEBUG, chdir: nil, raw: false
   )
-    stderr ||= stdout
+    stderr = stdout if stderr == :stdout
     env.each { |k, v| raise(ArgumentError, "env[#{k}] is nil") if v.nil? }
     env = env.transform_values(&:to_s)
     cmd = cmd.reject { |a| a.nil? || (a.is_a?(String) && a.empty?) }.join(' ')
