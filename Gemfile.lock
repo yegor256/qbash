@@ -41,7 +41,7 @@ GEM
       cucumber-gherkin (> 36, < 43)
       cucumber-messages (> 31, < 35)
       cucumber-tag-expressions (> 6, < 12)
-    cucumber-cucumber-expressions (20.2.0)
+    cucumber-cucumber-expressions (20.3.0)
       bigdecimal
     cucumber-gherkin (42.0.1)
       cucumber-messages (>= 34, < 35)
@@ -52,7 +52,7 @@ GEM
       cucumber-messages (>= 34.1, < 36)
     cucumber-tag-expressions (11.2.0)
     diff-lcs (2.1.0)
-    drb (2.3.0)
+    drb (2.3.2)
     elapsed (0.3.2)
       loog (~> 0.6)
       tago (~> 0.1)
@@ -67,7 +67,7 @@ GEM
     ffi (1.17.4-x86_64-linux-gnu)
     ffi-win32-extensions (1.0.4)
       ffi
-    hashdiff (2.0.0)
+    hashdiff (2.0.1)
     json (3.3.2)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
@@ -93,20 +93,20 @@ GEM
     net-ping (3.0.0-universal-mingw-ucrt)
       win32-security (>= 0.2.0)
       win32ole (>= 1.8.8)
-    nokogiri (1.19.7)
+    nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
-    nokogiri (1.19.7-aarch64-linux-gnu)
+    nokogiri (1.20.0-aarch64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.7-arm-linux-gnu)
+    nokogiri (1.20.0-arm-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.7-arm64-darwin)
+    nokogiri (1.20.0-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x64-mingw-ucrt)
+    nokogiri (1.20.0-x64-mingw-ucrt)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-darwin)
+    nokogiri (1.20.0-x86_64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-linux-gnu)
+    nokogiri (1.20.0-x86_64-linux-gnu)
       racc (~> 1.4)
     parallel (2.3.0)
     parser (3.3.14.0)
@@ -119,7 +119,7 @@ GEM
     rake (13.4.2)
     random-port (0.8.3)
       tago (~> 0.0)
-    rbs (4.3.0)
+    rbs (4.4.1)
       logger
       prism (>= 1.6.0)
       tsort
@@ -129,7 +129,7 @@ GEM
       rbs (>= 4.0.0)
       tsort
     regexp_parser (2.14.0)
-    rexml (3.5.1)
+    rexml (3.5.3)
     rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -223,4 +223,4 @@ DEPENDENCIES
   yard (~> 0.9)
 
 BUNDLED WITH
-   2.5.16
+  4.1.4
