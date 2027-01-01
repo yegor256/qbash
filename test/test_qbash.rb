@@ -312,6 +312,28 @@ class TestQbash < Minitest::Test
     assert_includes(result, 'stdout', 'Stdout should still be captured')
   end
 
+  def test_stderr_nil_discards_from_stdout_logger
+    marker = "discard-#{SecureRandom.hex(4)}"
+    out = Loog::Buffer.new
+    qbash("echo visible; echo #{marker} >&2", stdout: out, stderr: nil, accept: nil)
+    refute_includes(out.to_s, marker, 'Stderr should be discarded, not routed to the stdout logger')
+    assert_includes(out.to_s, 'visible', 'Stdout should still reach the logger')
+  end
+
+  def test_stderr_merges_into_stdout_logger_by_default
+    marker = "merge-#{SecureRandom.hex(4)}"
+    out = Loog::Buffer.new
+    qbash("echo #{marker} >&2", stdout: out, accept: nil)
+    assert_includes(out.to_s, marker, 'Stderr should merge into the stdout logger when stderr is omitted')
+  end
+
+  def test_stderr_symbol_merges_into_stdout_logger
+    marker = "symbol-#{SecureRandom.hex(4)}"
+    out = Loog::Buffer.new
+    qbash("echo #{marker} >&2", stdout: out, stderr: :stdout, accept: nil)
+    assert_includes(out.to_s, marker, 'Stderr should merge into the stdout logger when stderr is :stdout')
+  end
+
   def test_stderr_with_both_streams_producing_output
     out = "out-#{SecureRandom.hex(4)}"
     err = "err-#{SecureRandom.hex(4)}"
