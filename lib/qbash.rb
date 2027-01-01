@@ -176,14 +176,21 @@ module Kernel
             break
           end
         end
-      sin.write(stdin)
-      sin.close
+      feeder =
+        Thread.new do
+          sin.write(stdin)
+        rescue Errno::EPIPE
+          nil
+        ensure
+          sin.close
+        end
       if block_given?
         watch = Thread.new { consume.call(sout, stdout, buf) }
         watch.abort_on_exception = true
         begin
           yield(pid)
         ensure
+          feeder.kill if feeder.alive?
           sout.close
           serr&.close
           watch.join(0.01)
@@ -210,6 +217,7 @@ module Kernel
         begin
           consume.call(sout, stdout, buf)
           thread.join
+          feeder.join
         rescue SignalException => e
           begin
             Process.kill(e.signo, pid)
